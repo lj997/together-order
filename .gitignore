@@ -18,6 +18,7 @@ backend/uploads/*
 backend/target/
 backend/build/
 backend/out/
+backend/data/
 
 # Maven
 backend/.mvn/
@@ -102,3 +103,10 @@ Desktop.ini
 
 # 环境变量文件
 .env
+backend/package-lock.json
+backend/data/together-order.mv.db
+backend/data/together-order.mv.db
+backend/data/together-order.mv.db
+backend/data/together-order.trace.db
+backend/data/together-order.mv.db
+backend/data/together-order.trace.db

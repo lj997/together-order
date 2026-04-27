@@ -39,10 +39,3 @@ CREATE TABLE IF NOT EXISTS restaurants (
     address VARCHAR(500),
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
-INSERT INTO restaurants (name, address) VALUES 
-('沙县小吃', '楼下商业街A10号'),
-('肯德基', '万达广场1楼'),
-('真功夫', '科技园B栋2楼'),
-('永和大王', '地铁口旁边')
-ON CONFLICT (name) DO NOTHING;
