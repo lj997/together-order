@@ -166,6 +166,26 @@ function onRestaurantChange() {
   }
 }
 
+function formatDateForInput(date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  const hours = String(date.getHours()).padStart(2, '0')
+  const minutes = String(date.getMinutes()).padStart(2, '0')
+  return `${year}-${month}-${day}T${hours}:${minutes}`
+}
+
+function formatDateForISO(dateStr) {
+  const date = new Date(dateStr)
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  const hours = String(date.getHours()).padStart(2, '0')
+  const minutes = String(date.getMinutes()).padStart(2, '0')
+  const seconds = String(date.getSeconds()).padStart(2, '0')
+  return `${year}-${month}-${day}T${hours}:${minutes}:${seconds}`
+}
+
 async function submit() {
   if (!canSubmit.value) return
   
@@ -175,7 +195,7 @@ async function submit() {
   try {
     const orderData = {
       ...form.value,
-      deadline: new Date(form.value.deadline).toISOString()
+      deadline: formatDateForISO(form.value.deadline)
     }
     
     if (!showCustomRestaurant.value && selectedRestaurant.value) {
@@ -210,6 +230,6 @@ onMounted(async () => {
   
   const now = new Date()
   now.setMinutes(now.getMinutes() + 30)
-  form.value.deadline = now.toISOString().slice(0, 16)
+  form.value.deadline = formatDateForInput(now)
 })
 </script>
