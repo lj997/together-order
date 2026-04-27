@@ -1,3 +1,0 @@
-2026-04-27 14:43:19.273709+08:00 jdbc[3]: exception
-org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "INSERT INTO restaurants (name, address) VALUES ('沙县小吃', '楼下商业街A10号'), ('肯德基', '万达广场1楼'), ('真功夫', '科技园B栋2楼'), ('永和大王', '地铁口旁边') [*]ON CONFLICT (name) DO NOTHING"; SQL statement:
-INSERT INTO restaurants (name, address) VALUES ('沙县小吃', '楼下商业街A10号'), ('肯德基', '万达广场1楼'), ('真功夫', '科技园B栋2楼'), ('永和大王', '地铁口旁边') ON CONFLICT (name) DO NOTHING [42000-224]

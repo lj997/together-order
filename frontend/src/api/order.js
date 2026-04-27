@@ -1,11 +1,14 @@
 const API_BASE = '/api'
 
 async function fetchAPI(url, options = {}) {
+  const headers = { ...options.headers }
+  
+  if (options.body) {
+    headers['Content-Type'] = 'application/json'
+  }
+  
   const response = await fetch(`${API_BASE}${url}`, {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers
-    },
+    headers,
     ...options
   })
   
